@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest an improvement for PasteQuill.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PasteQuill deliberately stays small and local. Before proposing a feature, consider whether it adds a runtime dependency, requires network access or complicates the privacy model. See the README roadmap first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the real workflow or pain point, not only the proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like PasteQuill to behave? Include command examples or config fields if appropriate.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other tools, or simpler options.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - Search palette / GUI
+        - MCP server / AI assistants
+        - Search and storage
+        - Configuration / privacy
+        - Installation / maintenance
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and discussions first.
+          required: true
+        - label: This does not require network access or a runtime dependency without a strong reason (or I explained why in the proposal).
+          required: true

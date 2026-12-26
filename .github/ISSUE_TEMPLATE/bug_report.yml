@@ -1,0 +1,82 @@
+name: Bug report
+description: Something does not work as documented.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please remove secrets, private clipboard contents and personal paths before posting logs.
+        Security issues must be reported privately via the Security link on the previous page, not here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the actual behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands, clipboard writes, hotkey presses or config changes. Explain whether a running daemon was involved.
+      placeholder: |
+        1. pastequill doctor
+        2. pastequill run
+        3. Copy ...
+        4. Press ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PasteQuill version
+      description: Output of `pastequill --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, Python version, installation method (venv / global / editable), display scaling and monitor setup if relevant.
+      placeholder: Windows 11 24H2, Python 3.12.14, pip install from source in a venv, 125% scaling, two monitors.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics and logs
+      description: Output of `pastequill config`, `pastequill doctor --json`, relevant stderr or tracebacks. Remove private data first.
+      render: text
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Clipboard capture / daemon
+        - Search palette / GUI
+        - Global hotkey
+        - CLI
+        - MCP server
+        - Autostart
+        - Installation / packaging
+        - Other / not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed secrets, clipboard contents and personal paths from this report.
+          required: true
+        - label: This is not a security vulnerability (those go through private reporting).
+          required: true

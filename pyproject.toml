@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pastequill"
+version = "0.1.0"
+description = "Local-first Windows clipboard history with a hotkey palette, CLI and MCP server for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "sierhaha" }]
+keywords = [
+    "clipboard",
+    "clipboard-manager",
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "windows",
+    "productivity",
+    "local-first",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pastequill = "pastequill.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sierhaha/pastequill"
+Repository = "https://github.com/sierhaha/pastequill"
+Issues = "https://github.com/sierhaha/pastequill/issues"
+Changelog = "https://github.com/sierhaha/pastequill/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "live: touches the real Windows clipboard, GUI or a real daemon (set PASTEQUILL_LIVE=1)",
+]

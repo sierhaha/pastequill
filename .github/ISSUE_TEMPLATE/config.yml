@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report (private)
+    url: https://github.com/sierhaha/pastequill/security/advisories/new
+    about: Report a vulnerability privately. Never post exploit details in a public issue.
+  - name: Questions and ideas
+    url: https://github.com/sierhaha/pastequill/discussions
+    about: Ask a question, share a setup or discuss an idea with the community.
