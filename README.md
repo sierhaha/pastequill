@@ -1,22 +1,45 @@
-# PasteQuill
+<p align="center">
+  <a href="https://sierhaha.github.io/pastequill/">
+    <img src="docs/assets/readme-banner.zh.png" alt="PasteQuill — 复制过的，别再弄丢了。" width="100%">
+  </a>
+</p>
 
-[English](README.en.md) · **简体中文**
+<p align="center">
+  <a href="README.en.md">English</a> · <strong>简体中文</strong>
+</p>
 
-[![CI](https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg)](https://github.com/sierhaha/pastequill/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
-[![Platform Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](#平台与限制)
+<p align="center">
+  <a href="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml"><img src="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6EA8FE?style=flat-square" alt="License: MIT"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-2EA44F?style=flat-square" alt="Zero runtime dependencies"></a>
+  <a href="#平台与限制"><img src="https://img.shields.io/badge/platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Platform: Windows"></a>
+</p>
 
-**本地剪贴板历史，为人和 AI 工具共用。**  
-Windows · Python 标准库 · SQLite · 零第三方运行依赖 · 完全离线
+<h3 align="center">本地剪贴板历史，为人和 AI 共用。</h3>
 
-![PasteQuill 搜索面板](docs/screenshot.png)
+<p align="center">
+  一个快捷键找回你复制过的文字；一个 stdio MCP 服务器，让你的 AI 助手也能读到。<br>
+  Windows 10 / 11 · Python 3.10+ · SQLite · 零第三方依赖 · 完全离线
+</p>
 
-PasteQuill 在后台记住你复制过的文本。按 `Win + Alt + V` 呼出搜索面板，键入几个关键词就能找回、复制或粘贴一条旧剪贴板；同时它内置了一个只监听 stdio 的
-[MCP](https://modelcontextprotocol.io/) 服务器，让你本地的 AI 编程助手可以搜索、读取你之前复制过的内容。
+<p align="center">
+  <a href="https://sierhaha.github.io/pastequill/"><strong>官方网站</strong></a>
+  &nbsp;·&nbsp; <a href="#快速开始"><strong>快速开始</strong></a>
+  &nbsp;·&nbsp; <a href="#功能"><strong>功能</strong></a>
+  &nbsp;·&nbsp; <a href="#命令行"><strong>命令参考</strong></a>
+</p>
+
+**PasteQuill 在后台记住你复制过的文本。** 按 `Win + Alt + V` 呼出搜索面板，输入几个关键词，就能找回、复制或粘贴一条旧剪贴板；它同时内置了一个只监听 stdio 的 [MCP](https://modelcontextprotocol.io/) 服务器，让你本地的 AI 编程助手也能搜索、读取你之前复制过的内容。
 
 没有账号、没有云端、没有遥测，也没有需要付费解锁的「专业版」。
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="PasteQuill 搜索面板：顶部是搜索框，下方列出剪贴板历史，第一条已置顶并带星标。" width="860">
+  <br>
+  <sub>真实截图：按 <code>Win + Alt + V</code> 呼出的搜索面板。置顶条目带 <code>★</code>，底部提示可用按键。</sub>
+</p>
 
 ## 为什么是 PasteQuill
 
@@ -29,15 +52,19 @@ PasteQuill 在后台记住你复制过的文本。按 `Win + Alt + V` 呼出搜�
 
 ## 功能
 
-- **自动记录文本剪贴板**，按内容 SHA-256 去重并累计复制次数。
-- **全局热键面板**（默认 `Win + Alt + V`）：即时筛选、方向键选择、回车复制并关闭。
-- **适合中英文的搜索**：多个关键词用空格分隔，要求全部命中；大小写不敏感。
-- **置顶、删除、清空与统计**；置顶条目永远不会被自动清理。
-- **尊重剪贴板排除标记**：密码管理器等声明「不要记录」的内容会被跳过；只处理文本，不处理图片或文件。
-- **自动清理**：按条数（`max_items`）和天数（`retention_days`）上限淘汰旧条目。
-- **MCP 服务器**：`pastequill mcp`，把剪贴板历史提供给任何支持 stdio 的 MCP 客户端。
-- **单实例守护进程**、优雅停止（`pastequill stop`）以及当前用户级的开机自启（`HKCU\...\Run`，无需管理员权限）。
-- **自检**：`pastequill doctor` 一次检查 Python、Tk、数据目录、配置、数据库、剪贴板和热键。
+| ⚡ 呼之即来，键落即走 | 🧠 你的 AI 助手也能读到 |
+| :--- | :--- |
+| 默认 `Win + Alt + V` 呼出面板。直接输入关键词筛选，`↑` `↓` 选择，`Enter` 或双击把全文复制回剪贴板并关闭，回到编辑器 `Ctrl + V`。 | 内置零依赖的 stdio MCP 服务器，提供 `search_clips`、`list_recent`、`get_clip`、`copy_clip` 四个工具。它直接读写同一个 SQLite 数据库，`run` 没开时也能查。 |
+| **🔍 为日常文本准备的搜索** | **🔒 本地优先，小到可以托付** |
+| 多个关键词用空格分隔，全部命中才返回；大小写不敏感。中文、命令、报错栈、URL 都能搜，默认只做可预测的字面子串匹配。 | 零第三方运行依赖，只有 Python 标准库 + SQLite；没有网络代码、遥测或自动更新。只保存文本，尊重剪贴板排除标记，置顶条目永不被自动清理。 |
+
+还有这些：
+
+- **自动记录与去重**：按内容 SHA-256 去重并累计复制次数；按 `max_items` 和 `retention_days` 自动淘汰旧条目。
+- **完整的本地管理**：置顶、删除、清空、统计；同一数据目录只运行一个守护进程，`pastequill stop` 会请求优雅退出。
+- **当前用户级开机自启**：`pastequill autostart enable` 写入 `HKCU\...\Run`，不需要管理员权限。
+- **一键自检**：`pastequill doctor` 检查 Python、Tk、数据目录、配置、数据库、剪贴板和热键。
+- **可选自动粘贴**：`auto_paste` 默认关闭；打开后选中条目会尝试切回原窗口并模拟 `Ctrl + V`。
 
 ## 安装
 
@@ -52,7 +79,7 @@ py -3 -m venv .venv
 
 如果 PowerShell 不允许激活虚拟环境，可以直接调用其中的可执行文件；或者先 `.\.venv\Scripts\Activate.ps1`，之后就可以直接输入 `pastequill`。下面的示例假设 `pastequill` 已在 PATH 中；没有的话用 `.\.venv\Scripts\pastequill.exe` 或 `python -m pastequill` 代替。
 
-> 当前版本尚未发布到 PyPI，请从源码安装。开发与测试见[参与贡献](CONTRIBUTING.md)。
+> 当前版本尚未发布到 PyPI，请从源码安装；也可以到 [Releases](https://github.com/sierhaha/pastequill/releases/latest) 下载 `v0.1.0` 的 wheel 或源码包。开发与测试见[参与贡献](CONTRIBUTING.md)。
 
 ## 快速开始
 
@@ -316,4 +343,14 @@ Remove-Item Env:\PASTEQUILL_LIVE
 
 [MIT](LICENSE) © 2026 sierhaha
 
-PR 与 Issue 欢迎使用中文或英文。
+---
+
+<p align="center">
+  <sub>为每天复制粘贴的人（以及他们的 AI）而做。<br>
+  <a href="https://sierhaha.github.io/pastequill/">官网</a> ·
+  <a href="https://github.com/sierhaha/pastequill/issues">问题反馈</a> ·
+  <a href="https://github.com/sierhaha/pastequill/pulls">参与贡献</a> ·
+  <a href="CHANGELOG.md">更新日志</a><br>
+  PR 与 Issue 欢迎使用中文或英文。
+  </sub>
+</p>

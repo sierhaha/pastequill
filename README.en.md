@@ -1,21 +1,45 @@
-# PasteQuill
+<p align="center">
+  <a href="https://sierhaha.github.io/pastequill/">
+    <img src="docs/assets/readme-banner.en.png" alt="PasteQuill — Copy it once. Find it forever." width="100%">
+  </a>
+</p>
 
-**English** · [简体中文](README.md)
+<p align="center">
+  <strong>English</strong> · <a href="README.md">简体中文</a>
+</p>
 
-[![CI](https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg)](https://github.com/sierhaha/pastequill/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](pyproject.toml)
-[![Platform Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](#platform-and-limitations)
+<p align="center">
+  <a href="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml"><img src="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6EA8FE?style=flat-square" alt="License: MIT"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-2EA44F?style=flat-square" alt="Zero runtime dependencies"></a>
+  <a href="#platform-and-limitations-v010"><img src="https://img.shields.io/badge/platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Platform: Windows"></a>
+</p>
 
-**Local clipboard history for people and AI tools.**  
-Windows · Python standard library · SQLite · zero third-party runtime dependencies · fully offline
+<h3 align="center">Local clipboard history, shared by you and your AI.</h3>
 
-![PasteQuill search palette](docs/screenshot.png)
+<p align="center">
+  One shortcut finds the text you copied; a stdio MCP server lets your assistant read it too.<br>
+  Windows 10 / 11 · Python 3.10+ · SQLite · zero third-party dependencies · fully offline
+</p>
 
-PasteQuill remembers the text you copy in the background. Press `Win + Alt + V` to open a search palette, type a few keywords, and get an old clip back. It also ships a stdio-only [MCP](https://modelcontextprotocol.io/) server so your local AI coding assistant can search and read that history.
+<p align="center">
+  <a href="https://sierhaha.github.io/pastequill/"><strong>Website</strong></a>
+  &nbsp;·&nbsp; <a href="#quick-start"><strong>Quick start</strong></a>
+  &nbsp;·&nbsp; <a href="#features"><strong>Features</strong></a>
+  &nbsp;·&nbsp; <a href="#command-line"><strong>CLI reference</strong></a>
+</p>
+
+**PasteQuill remembers the text you copy in the background.** Press `Win + Alt + V` to open a search palette, type a few keywords, and bring back an old clip. It also ships a stdio-only [MCP](https://modelcontextprotocol.io/) server so your local AI coding assistant can search and read that history.
 
 No account, no cloud, no telemetry, no paid "pro" tier.
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="The PasteQuill search palette: a search field on top, clipboard history below, and a pinned first entry marked with a star." width="860">
+  <br>
+  <sub>A real screenshot: the palette opened with <code>Win + Alt + V</code>. Pinned clips carry a <code>★</code>; the footer lists the available keys.</sub>
+</p>
 
 ## Why PasteQuill
 
@@ -28,15 +52,19 @@ It is deliberately small: the Python standard library and SQLite, with no daemon
 
 ## Features
 
-- **Automatic text clipboard capture**, deduplicated by a SHA-256 of the content, with a copy counter.
-- **Global hotkey palette** (default `Win + Alt + V`): live filtering, arrow-key selection, Enter copies and closes.
-- **Search that works for Chinese and English text**: space-separated terms are AND-ed; matching is case-insensitive and literal.
-- **Pin, delete, clear and inspect statistics.** Pinned clips are never auto-pruned.
-- **Respects clipboard exclusion flags** set by password managers; only text is captured, never images or files.
-- **Automatic pruning** by item count (`max_items`) and age (`retention_days`).
-- **MCP server**: `pastequill mcp`, a stdio server for any MCP client.
-- **Single-instance daemon**, graceful stop (`pastequill stop`) and per-user log-in autostart (an `HKCU\...\Run` value, no admin rights).
-- **Self-check**: `pastequill doctor` verifies Python, Tk, data directory, config, database, clipboard and hotkey.
+| ⚡ Opens on a hotkey, closes on Enter | 🧠 Your AI assistant can read it too |
+| :--- | :--- |
+| Press `Win + Alt + V` by default to open the palette. Type to filter, pick with `↑` / `↓`, and press `Enter` or double-click to put the full text back on the clipboard and close it. Then `Ctrl + V` in your editor. | A zero-dependency stdio MCP server with `search_clips`, `list_recent`, `get_clip` and `copy_clip`. It reads and writes the same SQLite database directly, so it works even when `run` is not active. |
+| **🔍 Search built for everyday text** | **🔒 Local-first, small enough to trust** |
+| Space-separated terms are AND-ed; matching is case-insensitive. Chinese text, commands, stack traces and URLs all work with predictable, literal substring matching. | Zero third-party runtime dependencies: Python standard library + SQLite only. No network code, telemetry or auto-update. Text only, clipboard exclusion flags respected, pinned clips never pruned. |
+
+A few more details:
+
+- **Automatic capture and deduplication**: clips are deduplicated by a SHA-256 of their content with a copy counter; old clips are pruned by `max_items` and `retention_days`.
+- **Complete local management**: pin, delete, clear and inspect statistics. One daemon per data directory, and `pastequill stop` asks it to exit gracefully.
+- **Per-user log-in autostart**: `pastequill autostart enable` writes an `HKCU\...\Run` value; no administrator rights needed.
+- **One-command self-check**: `pastequill doctor` verifies Python, Tk, the data directory, config, database, clipboard and hotkey.
+- **Optional auto-paste**: off by default. When enabled, choosing a clip tries to refocus the previous window and send `Ctrl + V`.
 
 ## Install
 
@@ -51,7 +79,7 @@ py -3 -m venv .venv
 
 If PowerShell refuses to activate the virtual environment, call its executables directly. If you activate it with `.\.venv\Scripts\Activate.ps1`, you can type `pastequill` directly. The examples below assume `pastequill` is on your PATH; otherwise use `.\.venv\Scripts\pastequill.exe` or `python -m pastequill`.
 
-> PasteQuill is not on PyPI yet; install it from source. For development and tests see [CONTRIBUTING.md](CONTRIBUTING.md).
+> PasteQuill is not on PyPI yet; install it from source, or grab the `v0.1.0` wheel or source archive from [Releases](https://github.com/sierhaha/pastequill/releases/latest). For development and tests see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
 
@@ -310,4 +338,14 @@ Module map:
 
 [MIT](LICENSE) © 2026 sierhaha
 
-Issues and PRs are welcome in Chinese or English.
+---
+
+<p align="center">
+  <sub>Built for people who copy and paste every day — and for their AI.<br>
+  <a href="https://sierhaha.github.io/pastequill/">Website</a> ·
+  <a href="https://github.com/sierhaha/pastequill/issues">Issues</a> ·
+  <a href="https://github.com/sierhaha/pastequill/pulls">Pull requests</a> ·
+  <a href="CHANGELOG.md">Changelog</a><br>
+  Issues and PRs are welcome in Chinese or English.
+  </sub>
+</p>
