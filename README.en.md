@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml"><img src="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.1.0"></a>
+  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6EA8FE?style=flat-square" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-2EA44F?style=flat-square" alt="Zero runtime dependencies"></a>
@@ -79,7 +79,7 @@ py -3 -m venv .venv
 
 If PowerShell refuses to activate the virtual environment, call its executables directly. If you activate it with `.\.venv\Scripts\Activate.ps1`, you can type `pastequill` directly. The examples below assume `pastequill` is on your PATH; otherwise use `.\.venv\Scripts\pastequill.exe` or `python -m pastequill`.
 
-> PasteQuill is not on PyPI yet; install it from source, or grab the `v0.1.0` wheel or source archive from [Releases](https://github.com/sierhaha/pastequill/releases/latest). For development and tests see [CONTRIBUTING.md](CONTRIBUTING.md).
+> PasteQuill is not on PyPI yet; install it from source, or grab the `v0.2.0` wheel or source archive from [Releases](https://github.com/sierhaha/pastequill/releases/latest). For development and tests see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Quick start
 
@@ -112,6 +112,8 @@ pastequill status
 | `Home` / `End` | first / last entry |
 | `Enter` | copy the selected full text to the clipboard and close |
 | double-click | same as `Enter` |
+| click / wheel | select the clicked row / move one row up or down |
+| `×` in the search box | clear the filter and show every clip again |
 | `Esc` | close |
 
 Pinned entries come first and carry a `★`. The palette is a small window; it does not add another taskbar button.
@@ -265,7 +267,7 @@ The MCP server itself makes no network calls; it communicates only over the stdi
 
 Report security issues privately as described in [SECURITY.md](SECURITY.md); please do not open a public issue with exploit details.
 
-## Platform and limitations (v0.1.0)
+## Platform and limitations (v0.2.0)
 
 - **Windows 10/11 is the primary platform.** Clipboard monitoring/writing, the global hotkey, palette, `copy` and `autostart` use Windows APIs.
 - On Linux/macOS without a desktop, storage, search, CLI history and MCP logic run and are tested on CI; clipboard tests are skipped. Platform bug reports are welcome.
@@ -274,7 +276,7 @@ Report security issues privately as described in [SECURITY.md](SECURITY.md); ple
 - **One instance per data directory.** A stale PID file is reported by `doctor` and taken over by the next `run`.
 - **No tray icon yet.** The daemon runs without a window; stop it with `pastequill stop` or keep `run` in a terminal.
 - The default hotkey `Win + Alt + V` may be taken by another app. If `run` warns that the hotkey is unavailable, change `hotkey`; run `pastequill doctor` when the palette does not open.
-- No auto-update or installer yet; install from source. The version is `0.1.0` (Alpha). Before `1.0`, interfaces and configuration may change incompatibly, always noted in [CHANGELOG](CHANGELOG.md).
+- No auto-update or installer yet; install from source. The version is `0.2.0` (Alpha). Before `1.0`, interfaces and configuration may change incompatibly, always noted in [CHANGELOG](CHANGELOG.md).
 
 ## Built to be maintained
 

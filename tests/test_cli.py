@@ -9,7 +9,7 @@ import pytest
 def test_version(cli):
     r = cli(["--version"])
     assert r.returncode == 0
-    assert r.stdout.strip() == "pastequill 0.1.0"
+    assert r.stdout.strip() == "pastequill 0.2.0"
 
 
 def test_no_command_prints_help(cli):
@@ -223,7 +223,7 @@ def test_doctor_reports_broken_config(cli, tmp_path):
 
 def test_doctor_text_mode(cli):
     r = cli(["doctor"])
-    assert "PasteQuill 0.1.0 - environment check" in r.stdout
+    assert "PasteQuill 0.2.0 - environment check" in r.stdout
     assert "Result: " in r.stdout
 
 

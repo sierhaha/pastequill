@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pastequill"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local-first Windows clipboard history with a hotkey palette, CLI and MCP server for AI agents."
 readme = "README.md"
 requires-python = ">=3.10"

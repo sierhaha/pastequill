@@ -13,6 +13,36 @@ they will always be described below.
 
 - See the roadmap in [README.md](README.md#路线图与欢迎的贡献).
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- **Redrawn search palette**: a Canvas-rendered layout with a warm ink and
+  amber theme, seven visible rows, source badges (`★` for pinned clips, `TXT`
+  for plain text), richer one-line previews, highlighted search hits, an empty
+  state, a scrollbar and footer key caps.
+- **Mouse support in the palette**: click a row to select it, double-click to
+  copy, use the wheel to move one row at a time, and click `×` in the search
+  box to clear the filter.
+- **Theme tokens**: colours, radii, spacing and font families now live in
+  `pastequill.theme`, separate from the palette's drawing and event code.
+
+### Changed
+
+- The palette window is taller (820 × 560 at 100% zoom), keeps its warm
+  rounded corners on frameless windows through a native window region, and
+  still scales for the monitor DPI.
+- The project website's interactive demo, search card, README screenshots,
+  banner images and Open Graph card were refreshed to match the new palette.
+- Live GUI tests now share one Tk root per module and also cover row clicks,
+  wheel scrolling, clearing a filter, scrolling more clips than fit, and
+  `PageUp` / `PageDown`.
+
+### Fixed
+
+- `PageUp` / `PageDown` remain bound to five-row moves after the palette
+  rewrite; `Home` / `End` and wrap-around arrow navigation are unchanged.
+
 ## [0.1.0] - 2026-12-27
 
 First public release.
@@ -51,5 +81,6 @@ First public release.
 - No tray icon, installer or auto-update.
 - The palette UI is in Simplified Chinese.
 
-[Unreleased]: https://github.com/sierhaha/pastequill/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/sierhaha/pastequill/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/sierhaha/pastequill/releases/tag/v0.2.0
 [0.1.0]: https://github.com/sierhaha/pastequill/releases/tag/v0.1.0

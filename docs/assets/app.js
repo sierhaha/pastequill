@@ -92,9 +92,9 @@
       "copy.failed": "复制失败，请手动复制",
       "install.eyebrow": "开始使用",
       "install.title": "一分钟，把它装进你的 Windows。",
-      "install.lead": "v0.1.0 尚未上架 PyPI，也还没有安装器。从 GitHub Release 取一个 wheel，或者克隆源码——两种方式都不需要管理员权限。",
+      "install.lead": "v0.2.0 尚未上架 PyPI，也还没有安装器。从 GitHub Release 取一个 wheel，或者克隆源码——两种方式都不需要管理员权限。",
       "install.s1t": "取回 wheel",
-      "install.s1d": "在 Release 页面下载 <code>pastequill-0.1.0-py3-none-any.whl</code>，或直接运行右边的命令。也提供源码包 <code>.tar.gz</code>。",
+      "install.s1d": "在 Release 页面下载 <code>pastequill-0.2.0-py3-none-any.whl</code>，或直接运行右边的命令。也提供源码包 <code>.tar.gz</code>。",
       "install.s2t": "装进独立环境，然后自检",
       "install.s2d": "把 wheel 装进你自己的 Python 虚拟环境，用 <code>doctor</code> 检查环境、配置、Tk、剪贴板与热键。",
       "install.s3t": "启动，然后忘记它的存在",
@@ -127,7 +127,7 @@
       "roadmap.lead": "PasteQuill 不打算变成平台。它只想把「找回复制过的文字」这一件事做得可靠、透明、可维护——然后在这件事上，陪你用很多年。",
       "roadmap.star": "去 GitHub 点一颗 Star",
       "roadmap.contributing": "参与贡献",
-      "roadmap.nowTitle": "现在 · v0.1.0",
+      "roadmap.nowTitle": "现在 · v0.2.0",
       "roadmap.now1": "文本剪贴板捕获、去重与排除标记",
       "roadmap.now2": "全局热键搜索面板与键盘操作",
       "roadmap.now3": "完整 CLI、单实例守护与开机自启",
@@ -139,7 +139,7 @@
       "roadmap.next3": "导入 / 导出与按日期清理",
       "roadmap.next4": "更多 Windows 版本、输入法与多显示器真机覆盖",
       "cta.title": "下一次复制，就让它记住。",
-      "cta.download": "下载 v0.1.0",
+      "cta.download": "下载 v0.2.0",
       "footer.tagline": "本地剪贴板历史，为人和 AI 共用。<br>Windows · 零第三方依赖 · 完全离线。",
       "footer.product": "产品",
       "footer.features": "功能",
@@ -250,9 +250,9 @@
       "copy.failed": "Copy failed — copy it manually",
       "install.eyebrow": "Get started",
       "install.title": "One minute to install on Windows.",
-      "install.lead": "v0.1.0 isn’t on PyPI yet, and there is no installer. Grab a wheel from GitHub Releases or clone the source—neither needs admin rights.",
+      "install.lead": "v0.2.0 isn’t on PyPI yet, and there is no installer. Grab a wheel from GitHub Releases or clone the source—neither needs admin rights.",
       "install.s1t": "Download the wheel",
-      "install.s1d": "Pick <code>pastequill-0.1.0-py3-none-any.whl</code> on the Releases page, or run the commands on the right. A source tarball (<code>.tar.gz</code>) is also provided.",
+      "install.s1d": "Pick <code>pastequill-0.2.0-py3-none-any.whl</code> on the Releases page, or run the commands on the right. A source tarball (<code>.tar.gz</code>) is also provided.",
       "install.s2t": "Install in its own environment, then check it",
       "install.s2d": "Install the wheel into your own Python virtual environment and run <code>doctor</code> to verify Python, config, Tk, clipboard access, and the hotkey.",
       "install.s3t": "Start it, then forget it exists",
@@ -285,7 +285,7 @@
       "roadmap.lead": "PasteQuill isn’t trying to become a platform. It wants to do one job—finding the text you copied—reliably, transparently, and sustainably, and then stay with you for years.",
       "roadmap.star": "Star PasteQuill on GitHub",
       "roadmap.contributing": "Contribute",
-      "roadmap.nowTitle": "Now · v0.1.0",
+      "roadmap.nowTitle": "Now · v0.2.0",
       "roadmap.now1": "Text capture, dedupe, and exclusion flags",
       "roadmap.now2": "Global-hotkey search panel with full keyboard control",
       "roadmap.now3": "Complete CLI, single-instance daemon, sign-in autostart",
@@ -297,7 +297,7 @@
       "roadmap.next3": "Import / export and date-based cleanup",
       "roadmap.next4": "Broader real-device coverage for more Windows builds, IMEs, and multi-monitor setups",
       "cta.title": "Let the next copy stay found.",
-      "cta.download": "Download v0.1.0",
+      "cta.download": "Download v0.2.0",
       "footer.tagline": "Local clipboard history, shared by you and your AI.<br>Windows · Zero third-party dependencies · Fully offline.",
       "footer.product": "Product",
       "footer.features": "Features",
@@ -547,10 +547,10 @@
       row.setAttribute("aria-selected", index === state.selected ? "true" : "false");
       row.dataset.index = String(index);
 
-      var star = document.createElement("span");
-      star.className = "demo-star";
-      star.setAttribute("aria-hidden", "true");
-      star.textContent = clip.pinned ? "★" : "";
+      var badge = document.createElement("span");
+      badge.className = "demo-badge" + (clip.pinned ? " pinned" : "");
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = clip.pinned ? "★" : "TXT";
 
       var text = document.createElement("span");
       text.className = "demo-text";
@@ -565,7 +565,7 @@
       time.className = "demo-time";
       time.textContent = clip.time;
 
-      row.appendChild(star);
+      row.appendChild(badge);
       row.appendChild(text);
       row.appendChild(tag);
       row.appendChild(time);

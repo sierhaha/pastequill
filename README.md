@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml"><img src="https://github.com/sierhaha/pastequill/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.1.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.1.0"></a>
+  <a href="https://github.com/sierhaha/pastequill/releases/latest"><img src="https://img.shields.io/badge/release-v0.2.0-FF8A5C?style=flat-square&logo=github&logoColor=white" alt="Release v0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6EA8FE?style=flat-square" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/dependencies-0-2EA44F?style=flat-square" alt="Zero runtime dependencies"></a>
@@ -79,7 +79,7 @@ py -3 -m venv .venv
 
 如果 PowerShell 不允许激活虚拟环境，可以直接调用其中的可执行文件；或者先 `.\.venv\Scripts\Activate.ps1`，之后就可以直接输入 `pastequill`。下面的示例假设 `pastequill` 已在 PATH 中；没有的话用 `.\.venv\Scripts\pastequill.exe` 或 `python -m pastequill` 代替。
 
-> 当前版本尚未发布到 PyPI，请从源码安装；也可以到 [Releases](https://github.com/sierhaha/pastequill/releases/latest) 下载 `v0.1.0` 的 wheel 或源码包。开发与测试见[参与贡献](CONTRIBUTING.md)。
+> 当前版本尚未发布到 PyPI，请从源码安装；也可以到 [Releases](https://github.com/sierhaha/pastequill/releases/latest) 下载 `v0.2.0` 的 wheel 或源码包。开发与测试见[参与贡献](CONTRIBUTING.md)。
 
 ## 快速开始
 
@@ -112,6 +112,8 @@ pastequill status
 | `Home` / `End` | 跳到第一条 / 最后一条 |
 | `Enter` | 把选中条目的全文复制回剪贴板并关闭面板 |
 | 鼠标双击 | 同 `Enter` |
+| 鼠标单击 / 滚轮 | 选中点击的那一条 / 上下一格移动选择 |
+| 搜索框右侧 `×` | 清空当前筛选，回到全部记录 |
 | `Esc` | 关闭面板 |
 
 置顶条目排在最前，前面带 `★`。面板只有一个小窗口，不会在任务栏留下第二个图标。
@@ -270,7 +272,7 @@ MCP 本身不联网；它只通过你和客户端之间的 stdio 管道通信。
 
 发现安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要直接公开利用细节。
 
-## 平台与限制（v0.1.0）
+## 平台与限制（v0.2.0）
 
 - **Windows 10/11 是主要支持平台。** 剪贴板监听与回写、全局热键、搜索面板、`copy`、`autostart` 都依赖 Windows API。
 - 在 Linux / macOS 上（无桌面环境）可以运行存储、搜索和 MCP 等逻辑，相关测试会在这些平台运行；剪贴板相关测试会被跳过。如出现平台相关问题，欢迎报告。
@@ -279,7 +281,7 @@ MCP 本身不联网；它只通过你和客户端之间的 stdio 管道通信。
 - **单实例**：同一个数据目录只允许一个正在监听的守护进程。PID 文件存在但进程已死时，`doctor` 会报告，下一次 `run` 会接管。
 - **尚未在系统托盘提供图标**：守护进程在后台无窗口运行；用 `pastequill stop` 停止，或把 `run` 放在终端里。
 - 默认热键 `Win + Alt + V` 可能被其他软件占用。如果 `run` 打印热键不可用的警告，请修改 `hotkey`；弹不出面板时先看 `pastequill doctor`。
-- 尚无自动更新与安装包，需通过源码安装；当前版本号是 `0.1.0`（Alpha）。在 `1.0` 之前接口与配置可能发生不兼容变化，但会在 [CHANGELOG](CHANGELOG.md) 中说明。
+- 尚无自动更新与安装包，需通过源码安装；当前版本号是 `0.2.0`（Alpha）。在 `1.0` 之前接口与配置可能发生不兼容变化，但会在 [CHANGELOG](CHANGELOG.md) 中说明。
 
 ## 为什么适合长期维护
 
